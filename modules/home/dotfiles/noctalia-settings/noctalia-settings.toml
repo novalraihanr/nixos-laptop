@@ -16,7 +16,7 @@ radius = 0
 
     [bar.default.monitor.eDP-1]
     center = [ "clock", "text_2", "bar" ]
-    end = [ "tray", "notifications", "volume", "brightness", "battery" ]
+    end = [ "tray", "updates", "notifications", "volume", "brightness", "battery" ]
     start = [ "workspaces", "text_2", "media", "text_2", "bar_2" ]
 
 [calendar]
@@ -93,8 +93,13 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[plugin_settings."dmopp/nixos-updates"]
+github_token_file = "~/.config/noctalia-nixos-updates/github-token"
+terminal = "kitty --class nixos-updates -e"
+update_command = "nix flake update --update /etc/nixos#nixos-laptop && sudo nixos-rebuild switch --flake /etc/nixos#nixos-laptop"
+
 [plugins]
-enabled = [ "ycf/mawaqit", "noctalia/umbriel-companion" ]
+enabled = [ "ycf/mawaqit", "noctalia/umbriel-companion", "dmopp/nixos-updates" ]
 
 [shell]
 avatar_path = "/home/neru/Pictures/cat.jpg"
@@ -167,6 +172,9 @@ type = "text"
 drawer = true
 peek = true
 pinned = [ "KDE Connect Indicator" ]
+
+[widget.updates]
+type = "dmopp/nixos-updates:updates"
 
 [widget.volume]
 show_label = false
