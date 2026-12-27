@@ -13,7 +13,19 @@
     wget
     aria2
     git
+
+    podman-compose
   ];
+
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true; # lets you type `docker`
+    defaultNetwork.settings.dns_enabled = true;
+  };
+
+  virtualisation.containers.registries.settings = {
+    unqualified-search-registries = [ "docker.io" ];
+  };
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -24,10 +36,5 @@
     ];
   };
 
-  # Cleanup.
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
-  };
+
 }

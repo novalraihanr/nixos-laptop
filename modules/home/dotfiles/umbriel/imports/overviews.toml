@@ -1,0 +1,31 @@
+[overview]
+zoom = 0.5
+scroll_factor_horizontal = 1.0
+scroll_factor_vertical = 1.0
+background_blur = false
+workspace_wallpaper = false
+shortcuts = true
+titles = true
+close_buttons = true
+shortcut_keys = "1234567890"
+right_button_pan = false
+
+[overview.switcher]
+style = "compact" # carousel, grid, compact or icons
+mru = true # Order windows by most recent focus.
+show_caption = true # Show the selected window's title.
+show_count = true # Show the position in the list.
+show_app_icon = false
+colorize_icons = false # Tint application icons.
+show_all_outputs = true
+current_workspace_only = false # Limit each included output to its active workspace.
+
+[overview.spread]
+all_workspaces = true
+all_outputs = true
+workspace_strip = true
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 100
+action = "overview-open"

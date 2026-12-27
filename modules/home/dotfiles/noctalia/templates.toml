@@ -1,0 +1,3 @@
+[theme.templates.user.umbriel_custom]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/umbriel.conf"
+output_path = "$XDG_CONFIG_HOME/umbriel/noctalia.toml"

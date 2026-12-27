@@ -1,0 +1,178 @@
+[audio]
+enable_overdrive = true
+
+[bar.default]
+font_family = "GeistMono Nerd Font"
+margin_ends = 0
+radius = 0
+
+    [bar.default.monitor.HDMI-A-1]
+    center = []
+    end = [ "ram", "cpu", "temp" ]
+    margin_ends = 200
+    start = [ "clock" ]
+
+    [bar.default.monitor.eDP-1]
+    center = [ "clock", "text_2", "bar" ]
+    end = [ "tray", "notifications", "volume", "brightness", "battery" ]
+    start = [ "workspaces", "text_2", "media", "text_2", "bar_2" ]
+
+[calendar]
+enabled = true
+
+    [calendar.account.personal_google]
+    type = "google"
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 683.0
+    cy = 586.0
+    output = "HDMI-A-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugins]
+enabled = [ "ycf/mawaqit", "noctalia/umbriel-companion" ]
+
+[shell]
+avatar_path = "/home/neru/Pictures/cat.jpg"
+circular_avatar = false
+corner_radius_scale = 0.0
+font_family = "GeistMono Nerd Font"
+polkit_agent = true
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.screen_corners]
+    size = 1
+
+[theme]
+pure_black_dark = true
+shell_mode = "dark"
+source = "wallpaper"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole" ]
+    community_ids = [ "pywalfox", "discord", "fastfetch", "bat", "fzf" ]
+
+        [theme.templates.user.umbriel_custom]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/umbriel.conf"
+        output_path = "$XDG_CONFIG_HOME/umbriel/noctalia.toml"
+
+[wallpaper]
+directory = "/home/neru/Pictures/Wallpapers"
+
+    [wallpaper.default]
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
+
+    [wallpaper.last]
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
+
+[widget.bar]
+dynamicIcon = true
+showCountdown = false
+type = "ycf/mawaqit:bar"
+
+[widget.bar_2]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.brightness]
+show_label = false
+
+[widget.cpu]
+visualization = "none"
+
+[widget.media]
+hide_album_art = true
+hide_artist = true
+hide_when_idle = true
+hide_when_no_media = true
+
+[widget.ram]
+visualization = "none"
+
+[widget.temp]
+visualization = "none"
+
+[widget.text_2]
+text = "|"
+type = "text"
+
+[widget.tray]
+drawer = true
+peek = true
+pinned = [ "KDE Connect Indicator" ]
+
+[widget.volume]
+show_label = false
+
+[widget.workspaces]
+scale = 0.8500000000000001
+style = "minimal"

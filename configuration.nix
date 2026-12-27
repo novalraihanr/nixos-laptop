@@ -5,14 +5,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-
-    ./modules/boot.nix
-    ./modules/networking.nix
-    ./modules/storage.nix
-    ./modules/desktop.nix
-    ./modules/gaming.nix
-    ./modules/dev.nix
-    ./modules/ssh.nix
+    ./modules/default.nix
   ];
 
   networking.hostName = "nixos-laptop";

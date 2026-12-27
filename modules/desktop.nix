@@ -88,6 +88,8 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true;
 
+  programs.kdeconnect.enable = true;
+
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-color-emoji
@@ -97,5 +99,6 @@
   environment.systemPackages = with pkgs; [
     qpwgraph
     pavucontrol
+    btop-cuda
   ];
 }

@@ -1,0 +1,17 @@
+[output.eDP-1]
+mode = "1920x1080@165.004"
+position = [0, 0]
+scale = 1
+focus_at_startup = true
+vrr = "fullscreen"
+tearing = true
+min_workspaces = 5
+
+[output.HDMI-A-1]
+mode = "1366x768@59.790"
+position = [1920, 0]
+scale = 1
+focus_at_startup = true
+vrr = "disabled"
+tearing = false
+min_workspaces = 5
