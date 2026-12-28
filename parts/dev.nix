@@ -11,7 +11,6 @@
 
     environment.systemPackages = with pkgs; [
       vim
-      neovim
       curl
       wget
       aria2
@@ -36,12 +35,41 @@
     home.packages = with pkgs; [
       nodejs
       opencode
+      antigravity-cli
       tldr
 
       # Nix for Zed
       nil
       nixd
     ];
+
+    programs.antigravity-cli = {
+      enable = true;
+    };
+
+    programs.neovim = {
+       enable = true;
+       defaultEditor = true;
+
+       # Added to Neovim's PATH only, not to your profile
+       extraPackages = with pkgs; [
+        # LSP
+        lua-language-server
+        stylua
+        nil
+        nixfmt
+        typescript-language-server
+        pyright
+
+        lua5_1
+        tree-sitter
+        ripgrep
+        gcc
+        fzf
+        fd
+        luarocks
+       ];
+     };
 
     programs.git = {
       enable = true;
@@ -89,6 +117,10 @@
         cd = "z";
         cat = "bat";
         ls = "eza";
+
+        vpnbps = "gpclient connect --hip --browser librewolf vpn.bps.go.id";
+        setvpnbps = "sudo ip link set dev tun0 mtu 1400";
+
       };
     };
 

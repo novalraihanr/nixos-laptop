@@ -8,14 +8,14 @@
 # Umbriel panels, banners and overlays
 # ---------------------------------------------------------------------------
 [colors]
-background       = "#131415FF"
-text_primary     = "#e3e2e3FF"
-text_muted       = "#c3c7ccFF"
-accent_primary   = "#bfd5eaFF"
-accent_secondary = "#c0c7d1FF"
-warning          = "#e5cae6FF"
+background       = "#11141aFF"
+text_primary     = "#e1e2ebFF"
+text_muted       = "#c2c6d5FF"
+accent_primary   = "#adc6ffFF"
+accent_secondary = "#b1c6f7FF"
+warning          = "#f4aeffFF"
 error            = "#ffb4abFF"
-insert_hint      = "#bfd5ea80"
+insert_hint      = "#adc6ff80"
 backdrop         = "#000000FF"
 shadow           = "#00000080"
 
@@ -23,8 +23,8 @@ shadow           = "#00000080"
 # Window borders
 # ---------------------------------------------------------------------------
 [colors.border]
-focused   = "#bfd5eaFF"
-unfocused = "#43474cFF"
+focused   = "#adc6ffFF"
+unfocused = "#424753FF"
 outer     = "#000000FF"
 
 # ---------------------------------------------------------------------------
@@ -33,7 +33,7 @@ outer     = "#000000FF"
 [colors.overview]
 background_tint      = "#00000059"
 workspace_background = "#00000080"
-badge                = "#bfd5eaFF"
+badge                = "#adc6ffFF"
 
 # ---------------------------------------------------------------------------
 # Title bars
@@ -41,33 +41,33 @@ badge                = "#bfd5eaFF"
 # when a window rule enables it. Change F2 to FF for fully opaque bars.
 # ---------------------------------------------------------------------------
 [colors.title_bar]
-background            = "#1d1e1fF2"
-background_unfocused  = "#0e0f10F2"
-text                  = "#e3e2e3FF"
-text_unfocused        = "#c3c7ccFF"
+background            = "#1b1e24F2"
+background_unfocused  = "#0c0e14F2"
+text                  = "#e1e2ebFF"
+text_unfocused        = "#c2c6d5FF"
 
 close                 = "#ffb4abFF"
 close_glyph           = "#690005FF"
 close_glyph_hover     = "#690005FF"
 
-maximize              = "#bfd5eaFF"
-maximize_glyph        = "#1e3243FF"
-maximize_glyph_hover  = "#1e3243FF"
+maximize              = "#adc6ffFF"
+maximize_glyph        = "#002e69FF"
+maximize_glyph_hover  = "#002e69FF"
 
-minimize              = "#e5cae6FF"
-minimize_glyph        = "#3c2a3fFF"
-minimize_glyph_hover  = "#3c2a3fFF"
+minimize              = "#f4aeffFF"
+minimize_glyph        = "#55006aFF"
+minimize_glyph_hover  = "#55006aFF"
 
 # ---------------------------------------------------------------------------
 # Tab bar
 # ---------------------------------------------------------------------------
 [colors.tab_bar]
-background             = "#0e0f10FF"
-text                   = "#c3c7ccFF"
-active                 = "#bfd5eaFF"
-active_text            = "#1e3243FF"
-active_unfocused       = "#424a52FF"
-active_unfocused_text  = "#b2b9c2FF"
+background             = "#0c0e14FF"
+text                   = "#c2c6d5FF"
+active                 = "#adc6ffFF"
+active_text            = "#002e69FF"
+active_unfocused       = "#344972FF"
+active_unfocused_text  = "#a3b8e8FF"
 urgent                 = "#ffb4abFF"
 urgent_text            = "#690005FF"
 
@@ -76,5 +76,5 @@ urgent_text            = "#690005FF"
 # ---------------------------------------------------------------------------
 [[window_rule]]
 match.is_scratchpad    = true
-border_color_focused   = "#e5cae6FF"
-border_color_unfocused = "#c8afcaFF"
+border_color_focused   = "#f4aeffFF"
+border_color_unfocused = "#c66ddaFF"

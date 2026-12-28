@@ -8,6 +8,12 @@
       extraPackages = with pkgs; [ mangohud ];
     };
 
-    programs.gamemode.enable = true; # optional performance boost
+    programs.gamemode = {
+      enable = true;
+      settings.custom = {
+        start = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set performance";
+        end = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced";
+      };
+    };
   };
 }

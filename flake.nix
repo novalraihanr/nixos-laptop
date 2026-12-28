@@ -22,6 +22,8 @@
     };
 
     freesmlauncher.url = "github:FreesmTeam/FreesmLauncher";
+
+    globalprotect-openconnect.url = "github:yuezk/GlobalProtect-openconnect";
 	};
 
 	outputs = inputs:

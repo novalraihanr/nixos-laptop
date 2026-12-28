@@ -1,6 +1,7 @@
-{ ... }:
+{ inputs, ... }:
 {
-  flake.modules.nixos.network = { ... }: {
+  flake.modules.nixos.network = { pkgs, options, config, ... }: {
+    imports = [ inputs.globalprotect-openconnect.nixosModules.default ];
     # NetworkManager and DNS configuration.
     networking.networkmanager.enable = true;
 
@@ -15,6 +16,14 @@
     networking.firewall = {
       allowedTCPPorts = [ 54345 ];
       allowedUDPPorts = [ 54345 ];
+    };
+
+    programs.globalprotect-openconnect = {
+      enable = true;
+      package = options.programs.globalprotect-openconnect.package.default.overrideAttrs
+          (old: {
+            buildInputs = old.buildInputs ++ [ pkgs.nettle_3 ];
+          });
     };
 
     # SSH.

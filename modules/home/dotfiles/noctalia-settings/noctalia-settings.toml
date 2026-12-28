@@ -127,16 +127,16 @@ source = "wallpaper"
 directory = "/home/neru/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-vp3lx5_1920x1080.png"
 
     [wallpaper.last]
-    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-vp3lx5_1920x1080.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-vp3lx5_1920x1080.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-vp3lx5_1920x1080.png"
 
 [widget.bar]
 dynamicIcon = true
