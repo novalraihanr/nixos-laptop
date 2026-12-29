@@ -98,6 +98,10 @@ github_token_file = "~/.config/noctalia-nixos-updates/github-token"
 terminal = "kitty --class nixos-updates -e"
 update_command = "nix flake update --update /etc/nixos#nixos-laptop && sudo nixos-rebuild switch --flake /etc/nixos#nixos-laptop"
 
+[plugin_settings."ycf/mawaqit"]
+city = "Malang"
+country = "ID"
+
 [plugins]
 enabled = [ "ycf/mawaqit", "noctalia/umbriel-companion", "dmopp/nixos-updates" ]
 

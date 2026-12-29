@@ -37,10 +37,9 @@
       opencode
       antigravity-cli
       tldr
+      lazygit
 
-      # Nix for Zed
-      nil
-      nixd
+      _9router
     ];
 
     programs.antigravity-cli = {
@@ -48,11 +47,21 @@
     };
 
     programs.neovim = {
-       enable = true;
-       defaultEditor = true;
+      enable = true;
+      defaultEditor = true;
 
-       # Added to Neovim's PATH only, not to your profile
-       extraPackages = with pkgs; [
+      initLua = ''
+        vim.g.mapleader = " "
+        vim.g.maplocalleader = " "
+
+        require("options")
+        require("keymaps")
+        require("autocmds")
+        require("plugins")
+      '';
+
+      # Added to Neovim's PATH only, not to your profile
+      extraPackages = with pkgs; [
         # LSP
         lua-language-server
         stylua
@@ -60,6 +69,16 @@
         nixfmt
         typescript-language-server
         pyright
+        vscode-langservers-extracted # HTML, CSS, JSON, ESLint
+        tailwindcss-language-server
+        bash-language-server
+        yaml-language-server
+        clang-tools # C, C++
+        gopls # Go
+        rust-analyzer # Rust
+        marksman # Markdown
+        taplo # TOML
+        ruff
 
         lua5_1
         tree-sitter
@@ -67,9 +86,13 @@
         gcc
         fzf
         fd
+        wl-clipboard
         luarocks
-       ];
-     };
+        go
+        cargo
+        rustc
+      ];
+    };
 
     programs.git = {
       enable = true;
@@ -81,6 +104,11 @@
 
     programs.zed-editor = {
       enable = true;
+      extraPackages = with pkgs; [
+        nil
+        nixd
+        nixfmt
+      ];
     };
 
     programs.direnv = {

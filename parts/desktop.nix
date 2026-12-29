@@ -114,5 +114,9 @@
       gtk.enable = true;
       x11.enable = true;
     };
+
+    xdg.systemDirs.data = [
+      "/home/neru/.local/share/flatpak/exports/share"
+    ];
   };
 }
