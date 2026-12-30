@@ -22,11 +22,10 @@ accel_profile = "flat"
 follows_mouse = "sloppy"
 
 [input.cursor]
-# theme = ""
 size = 24
 hardware_cursor = true
 follows_focus = false
 warp_on_open = false
 hide_when_typing = false
-hide_timeout_ms = 0
+hide_timeout_ms = 1000
 hide_on_touch = true

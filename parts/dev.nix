@@ -4,8 +4,34 @@
     # Nix daemon, development tools, and base CLI utilities.
     nixpkgs.config.allowUnfree = true;
 
-    programs.nix-ld.enable = true;
+    programs.nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        # X11 related (the ones you're currently missing and may continue to miss)
+        libX11
+        libXcursor
+        libXext
+        libXfixes
+        libXi
+        libXinerama
+        libXrandr
+        libXrender
 
+        # OpenGL / graphics
+        libGLU
+        libglvnd
+
+        # Audio
+        alsa-lib
+        libpulseaudio
+
+        # Others
+        git
+        zlib
+        udev
+        gcc-unwrapped.lib
+      ];
+    };
     programs.zsh.enable = true;
     users.users.neru.shell = pkgs.zsh;
 
@@ -156,6 +182,88 @@
     programs.zoxide.enable = true; # `z proj` jumps to frequent folders
     programs.eza.enable = true; # better ls, with ls/ll aliases
     programs.bat.enable = true;
+
+    programs.tmux = {
+      enable = true;
+      extraConfig = ''
+                                                    # Prefix: Ctrl-a instead of Ctrl-b
+                                                      unbind C-b
+                                                      set -g prefix C-s
+                                                      bind C-s send-prefix
+
+                                                      # General
+                                                      set -g mouse on
+                                                      set -g history-limit 50000
+                                                      set -sg escape-time 10
+                                                      set -g focus-events on
+                                                      set -g set-clipboard on
+                    																	
+        																							# Status bar: monochrome, transparent
+        																							set -g status-position top
+        																							set -g status-interval 5
+        																							set -g status-style "bg=default,fg=colour250"
+
+        																							# Left: session name
+        																							set -g status-left-length 30
+        																							set -g status-left "#[fg=colour255,bold]#S #[fg=colour240,nobold]| "
+
+        																							# Windows
+        																							setw -g window-status-style "bg=default,fg=colour244"
+        																							setw -g window-status-current-style "bg=default,fg=colour255,bold"
+        																							setw -g window-status-format " #I:#W "
+        																							setw -g window-status-current-format " #I:#W#{?window_zoomed_flag, [Z],} "
+        																							setw -g window-status-activity-style "bg=default,fg=colour250,underscore"
+        																							setw -g window-status-bell-style "bg=default,fg=colour255,reverse"
+
+        																							# Right: prefix indicator, host, date and time
+        																							set -g status-right-length 80
+        																							set -g status-right "#(${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum/scripts/continuum_save.sh)#{?client_prefix,#[reverse] PREFIX #[noreverse] ,}#[fg=colour244]#h | %a %d %b %H:%M "
+
+                                                      # Colors
+                                                      set -g default-terminal "tmux-256color"
+                                                      set -ag terminal-overrides ",xterm-256color:RGB"
+
+                                                      # Number windows and panes from 1
+                                                      set -g base-index 1
+                                                      setw -g pane-base-index 1
+                                                      set -g renumber-windows on
+
+                                                      # Split with | and -, keeping the current directory
+                                                      bind | split-window -h -c "#{pane_current_path}"
+                                                      bind - split-window -v -c "#{pane_current_path}"
+                                                      bind c new-window -c "#{pane_current_path}"
+
+                                                      # Vim-style pane movement and resizing
+                                                      bind h select-pane -L
+                                                      bind j select-pane -D
+                                                      bind k select-pane -U
+                                                      bind l select-pane -R
+                                                      bind -r H resize-pane -L 5
+                                                      bind -r J resize-pane -D 5
+                                                      bind -r K resize-pane -U 5
+                                                      bind -r L resize-pane -R 5
+
+                                                      # Vi keys in copy mode
+                                                      setw -g mode-keys vi
+                                                      bind -T copy-mode-vi v send -X begin-selection
+                                                      bind -T copy-mode-vi y send -X copy-selection-and-cancel
+
+                            													bind / display-popup -E -w 80% -h 80% "tmux list-keys | less"
+
+                                                      # Reload config with prefix + r
+                                                      bind r source-file /etc/tmux.conf \; display "Config reloaded"
+
+                                    									set -g @resurrect-capture-pane-contents 'on'
+                                    									set -g @continuum-restore 'on'
+                                            				'';
+      plugins = with pkgs.tmuxPlugins; [
+        sensible
+        yank
+        vim-tmux-navigator
+        resurrect
+        continuum
+      ];
+    };
 
     programs.starship = {
       enable = true;

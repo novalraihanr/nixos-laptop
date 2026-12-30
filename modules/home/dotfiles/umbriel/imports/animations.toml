@@ -4,13 +4,13 @@ duration_ms = 250
 curve = "easeout"
 
 [animation.windows_in]
-enabled = true
+enabled = false
 curve = "spring:1,900"
 style = "popin"
 scale = 0.5
 
 [animation.windows_out]
-enabled = true
+enabled = false
 curve = "spring:1,1400"
 style = "popin"
 scale = 0.8
@@ -29,7 +29,7 @@ curve = "spring:1,900"
 
 [animation.workspaces]
 style = "slide"
-enabled = true
+enabled = false
 curve = "spring:1,800"
 
 [animation.overview]
@@ -38,7 +38,7 @@ curve = "spring:1,800"
 workspace_curve = "spring:1,1000"
 
 [animation.scratchpad]
-enabled = true
+enabled = false
 curve = "spring:1,800"
 dim = 0.8
 blur = false

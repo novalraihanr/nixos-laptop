@@ -16,7 +16,7 @@
       config.flake.modules.nixos.dev
       config.flake.modules.nixos.gaming
       config.flake.modules.nixos.apps
-      { nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlay ]; }
+      { nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ]; }
       inputs.umbriel.nixosModules.default
       inputs.luciole.nixosModules.default
       inputs.home-manager.nixosModules.home-manager

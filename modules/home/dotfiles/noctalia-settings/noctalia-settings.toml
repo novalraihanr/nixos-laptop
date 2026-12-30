@@ -4,20 +4,156 @@ config_version = 20
 enable_overdrive = true
 
 [bar.default]
+background_opacity = 0.0
+capsule_radius = 0
+compositor_blur = false
 font_family = "GeistMono Nerd Font"
 margin_ends = 0
 radius = 0
 
     [bar.default.monitor.HDMI-A-1]
-    center = []
-    end = [ "ram", "cpu", "temp" ]
-    margin_ends = 200
-    start = [ "clock" ]
+    capsule_radius = 0
+    center = [ "group:g2" ]
+    end = [ "group:g3" ]
+    margin_ends = "23%"
+    start = [ "group:g1" ]
+
+        [[bar.default.monitor.HDMI-A-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "text_3", "media", "text_2" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 0.0
+
+        [[bar.default.monitor.HDMI-A-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "text_3", "clock", "text_2" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 0.0
+
+        [[bar.default.monitor.HDMI-A-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g3"
+        members = [ "text_3", "ram", "cpu", "temp", "text_2" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 0.0
 
     [bar.default.monitor.eDP-1]
-    center = [ "clock", "text_2", "bar" ]
-    end = [ "tray", "updates", "notifications", "volume", "brightness", "battery" ]
-    start = [ "workspaces", "text_2", "media", "text_2", "bar_2" ]
+    center = [ "group:g1", "group:g2" ]
+    end = [ "group:g8", "group:g7", "group:g6" ]
+    start = [ "group:g5", "group:g3", "group:g4" ]
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "text_3", "clock", "text_2" ]
+        opacity = 1.0
+        padding = 0.0
+        radius = 0.0
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "text_3", "bar", "text_2" ]
+        opacity = 1.0
+        padding = 0.0
+        radius = 0.0
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g3"
+        members = [ "text_3", "media", "text_2" ]
+        opacity = 1.0
+        padding = 0.0
+        radius = 0.0
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g4"
+        members = [ "text_3", "bar_2", "text_2" ]
+        opacity = 1.0
+        padding = 0.0
+        radius = 0.0
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g5"
+        members = [ "text_3", "workspaces", "text_2" ]
+        opacity = 1.0
+        padding = 0.0
+        radius = 0.0
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g6"
+        members = [ "text_3", "volume", "brightness", "battery", "text_2" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 0.0
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g7"
+        members = [ "text_3", "updates", "notifications", "text_2" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 0.0
+
+        [[bar.default.monitor.eDP-1.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g8"
+        members = [ "text_3", "tray", "text_2" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 0.0
 
 [calendar]
 enabled = true
@@ -131,16 +267,16 @@ source = "wallpaper"
 directory = "/home/neru/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/neru/Pictures/Wallpapers/wallhaven-vp3lx5_1920x1080.png"
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
 
     [wallpaper.last]
-    path = "/home/neru/Pictures/Wallpapers/wallhaven-vp3lx5_1920x1080.png"
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/neru/Pictures/Wallpapers/wallhaven-vp3lx5_1920x1080.png"
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/neru/Pictures/Wallpapers/wallhaven-vp3lx5_1920x1080.png"
+    path = "/home/neru/Pictures/Wallpapers/wallhaven-jerok5_1920x1080.png"
 
 [widget.bar]
 dynamicIcon = true
@@ -169,7 +305,11 @@ visualization = "none"
 visualization = "none"
 
 [widget.text_2]
-text = "|"
+text = "」"
+type = "text"
+
+[widget.text_3]
+text = "「"
 type = "text"
 
 [widget.tray]

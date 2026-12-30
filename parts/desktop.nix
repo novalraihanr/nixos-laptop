@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.desktop = { pkgs, ... }: {
+  flake.modules.nixos.desktop = { pkgs, config, ... }: {
     # Desktop, display, audio, and hardware integration.
 
     # Printing.
@@ -48,6 +48,9 @@
     hardware.nvidia = {
       open = true; # recommended for RTX 30 series
       modesetting.enable = true;
+      nvidiaSettings = true;
+      videoAcceleration = true;
+      package = config.boot.kernelPackages.nvidiaPackages.stable;
       powerManagement.enable = true;
       powerManagement.finegrained = true; # powers down the GPU when idle
 
